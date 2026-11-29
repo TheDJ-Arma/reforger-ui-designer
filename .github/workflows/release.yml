@@ -1,0 +1,45 @@
+# Builds ReforgerUIDesigner.exe on Windows and attaches it to a GitHub release.
+# To publish a version: create a release with a tag like v1.0.0 (Releases > Draft a new release),
+# or push the tag. You can also run it by hand from the Actions tab to just get the .exe.
+name: Build release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows-exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install build tools
+        run: python -m pip install --upgrade pyinstaller pillow
+
+      - name: Check the script compiles
+        run: python -m py_compile reforger_ui_designer.py
+
+      - name: Build the exe
+        run: python -m PyInstaller --onefile --windowed --clean --name ReforgerUIDesigner reforger_ui_designer.py
+
+      - name: Keep the exe as a build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ReforgerUIDesigner
+          path: dist/ReforgerUIDesigner.exe
+
+      - name: Attach to the release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/ReforgerUIDesigner.exe
+            reforger_ui_designer.py

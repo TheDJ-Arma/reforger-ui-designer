@@ -1,0 +1,246 @@
+FrameWidgetClass {
+ Name "ExampleSettingsMenu"
+ Slot FrameWidgetSlot "{B13D6509E6E9E257}" {
+  Anchor 0 0 1 1
+  PositionX 0
+  OffsetLeft 0
+  PositionY 0
+  OffsetTop 0
+  SizeX 0
+  OffsetRight 0
+  SizeY 0
+  OffsetBottom 0
+ }
+ {
+  BlurWidgetClass "{8AEC451D8974AD2A}" : "{352322057FD78AE1}UI/layouts/WidgetLibrary/BaseElements/WLib_Blur.layout" {
+   Name "Background"
+   Slot FrameWidgetSlot "{B2C0B9004BEFDA30}" {
+    Anchor 0 0 1 1
+    PositionX 0
+    OffsetLeft 0
+    PositionY 0
+    OffsetTop 0
+    SizeX 1920
+    OffsetRight 0
+    SizeY 1080
+    OffsetBottom 0
+   }
+  }
+  PanelWidgetClass "{4E411412590346BD}" {
+   Name "Window"
+   Slot FrameWidgetSlot "{DD0FBCC28C05857E}" {
+    Anchor 0.5 0.5 0.5 0.5
+    PositionX 0
+    OffsetLeft 0
+    PositionY 0
+    OffsetTop 0
+    SizeX 800
+    OffsetRight -800
+    SizeY 700
+    OffsetBottom -700
+    Alignment 0.5 0.5
+   }
+   Color 0.0072 0.0072 0.0072 0.92
+   {
+    TextWidgetClass "{79CECA981A311CD8}" : "{9D643D214767D616}UI/layouts/WidgetLibrary/TextWidgets/Text_Heading2.layout" {
+     Name "Title"
+     Slot FrameWidgetSlot "{69C5D53C7B74F1B4}" {
+      PositionX 40
+      OffsetLeft 40
+      PositionY 30
+      OffsetTop 30
+      SizeX 720
+      OffsetRight -760
+      SizeY 50
+      OffsetBottom -80
+     }
+     Text "Game Settings"
+    }
+    ImageWidgetClass "{25C53B0CB43387AC}" : "{199E5807E8619522}UI/layouts/WidgetLibrary/WLib_Separator.layout" {
+     Name "TitleLine"
+     Slot FrameWidgetSlot "{00B85B0A81E82BC3}" {
+      Anchor 0 0 1 0
+      PositionX 40
+      OffsetLeft 40
+      PositionY 90
+      OffsetTop 90
+      SizeX 720
+      OffsetRight 40
+      SizeY 2
+      OffsetBottom -92
+     }
+    }
+    VerticalLayoutWidgetClass "{A87A69AED4C504DA}" {
+     Name "SettingsList"
+     Slot FrameWidgetSlot "{FAA46F5898120A80}" {
+      PositionX 40
+      OffsetLeft 40
+      PositionY 120
+      OffsetTop 120
+      SizeX 720
+      OffsetRight -760
+      SizeY 430
+      OffsetBottom -550
+     }
+     {
+      ButtonWidgetClass "{050153A50A2E9986}" : "{5D5055E10FD00549}UI/layouts/WidgetLibrary/ToolBoxes/WLib_Checkbox.layout" {
+       Name "ShowHud"
+       Slot LayoutSlot "{3B827417898EAE1A}" {
+        HorizontalAlign 3
+        VerticalAlign 0
+        Padding 0 4 0 4
+       }
+       components {
+        SCR_CheckboxComponent "{546A9B7B0A8AD927}" {
+         m_bUseLabel 1
+         m_sLabel "Show HUD"
+        }
+       }
+      }
+      ButtonWidgetClass "{9E8F0FB9B66C0CB4}" : "{4A41296C0E9A889F}UI/layouts/WidgetLibrary/WLib_Slider.layout" {
+       Name "Volume"
+       Slot LayoutSlot "{19C85F2D2F161A06}" {
+        HorizontalAlign 3
+        VerticalAlign 0
+        Padding 0 4 0 4
+       }
+       components {
+        SCR_SliderComponent "{548294960C7399D9}" {
+         m_bUseLabel 1
+         m_sLabel "Master volume"
+         m_fMinValue 0
+         m_fMaxValue 100
+         m_fStep 1
+         m_fValue 80
+        }
+       }
+      }
+      ButtonWidgetClass "{8AB5452F3277ADF0}" : "{C9DF0E6590F6C388}UI/layouts/WidgetLibrary/SpinBox/WLib_SpinBox.layout" {
+       Name "Difficulty"
+       Slot LayoutSlot "{C640DB0156503BBB}" {
+        HorizontalAlign 3
+        VerticalAlign 0
+        Padding 0 4 0 4
+       }
+       components {
+        SCR_SpinBoxComponent "{5472C6CBC0640458}" {
+         m_sLabel "Difficulty"
+        }
+       }
+      }
+      ButtonWidgetClass "{6A66C0C28ECA9D93}" : "{0022F0B45ADBC5AC}UI/layouts/WidgetLibrary/EditBox/WLib_EditBox.layout" {
+       Name "PlayerName"
+       Slot LayoutSlot "{CDA6CC3D395EC7D2}" {
+        HorizontalAlign 3
+        VerticalAlign 0
+        Padding 0 4 0 4
+       }
+       components {
+        SCR_EditBoxComponent "{547290FFBD5B33E9}" {
+         m_sLabel "Callsign"
+        }
+       }
+      }
+      TextWidgetClass "{D73BD7BB5146A139}" : "{B537936D5B7E2BA1}UI/layouts/WidgetLibrary/TextWidgets/Text_BodySmall.layout" {
+       Name "LoadLabel"
+       Slot LayoutSlot "{F6A54A7A897017EC}" {
+        HorizontalAlign 3
+        VerticalAlign 0
+        Padding 0 12 0 4
+       }
+       Text "Loading map data..."
+      }
+      SizeLayoutWidgetClass "{7651E834534E6E39}" : "{8C63C2E7AE0092B7}UI/layouts/WidgetLibrary/WLib_ProgressBar.layout" {
+       Name "LoadBar"
+       Slot LayoutSlot "{17B351EB91E99AE8}" {
+        HorizontalAlign 3
+        VerticalAlign 0
+       }
+       components {
+        SCR_WLibProgressBarComponent "{5570DACE374D2D4B}" {
+         m_fValue 0.45
+        }
+       }
+      }
+     }
+    }
+    HorizontalLayoutWidgetClass "{D5E1018DC71319C9}" {
+     Name "Buttons"
+     Slot FrameWidgetSlot "{29CF0B09AE697F1B}" {
+      Anchor 1 1 1 1
+      PositionX -40
+      OffsetLeft -40
+      PositionY -40
+      OffsetTop -40
+      SizeX 420
+      OffsetRight -380
+      SizeY 50
+      OffsetBottom -10
+      Alignment 1 1
+     }
+     {
+      ButtonWidgetClass "{F414E30CFD7299DB}" : "{08CF3B69CB1ACBC4}UI/layouts/WidgetLibrary/Buttons/WLib_NavigationButton.layout" {
+       Name "BackButton"
+       Slot LayoutSlot "{A168F18432A33D4C}" {
+        HorizontalAlign 0
+        VerticalAlign 3
+        Padding 0 0 10 0
+        SizeMode Fill
+       }
+       components {
+        SCR_InputButtonComponent "{5D346C3DD81D95CD}" {
+         m_sLabel "Back"
+         m_sActionName "MenuBack"
+        }
+       }
+      }
+      ButtonWidgetClass "{D1193C639B844643}" : "{75C912A1C89BE6C2}UI/layouts/WidgetLibrary/Buttons/WLib_ButtonText.layout" {
+       Name "ApplyButton"
+       Slot LayoutSlot "{84C24EBFD4138873}" {
+        HorizontalAlign 0
+        VerticalAlign 3
+        SizeMode Fill
+       }
+       components {
+        SCR_ButtonTextComponent "{5548F0143AE99095}" {
+         m_sText "Apply"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+  ImageWidgetClass "{0972796BAF775211}" {
+   Name "Logo"
+   Slot FrameWidgetSlot "{B9568C90C2BA6919}" {
+    PositionX 40
+    OffsetLeft 40
+    PositionY 40
+    OffsetTop 40
+    SizeX 128
+    OffsetRight -168
+    SizeY 128
+    OffsetBottom -168
+   }
+   Color 0.01 0.01 0.01 0.8
+  }
+  TextWidgetClass "{96F3AB4B26EAD845}" : "{B537936D5B7E2BA1}UI/layouts/WidgetLibrary/TextWidgets/Text_BodySmall.layout" {
+   Name "VersionText"
+   Slot FrameWidgetSlot "{A8B75FDE1CBA6C6D}" {
+    Anchor 1 1 1 1
+    PositionX -20
+    OffsetLeft -20
+    PositionY -20
+    OffsetTop -20
+    SizeX 300
+    OffsetRight -280
+    SizeY 30
+    OffsetBottom -10
+    Alignment 1 1
+   }
+   Text "Example UI v1.0"
+   "Horizontal Alignment" Right
+  }
+ }
+}

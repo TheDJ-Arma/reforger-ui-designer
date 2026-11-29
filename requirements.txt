@@ -1,0 +1,3 @@
+# Nothing is required: the designer uses only Python's standard library (with Tkinter).
+# Optional: smoother image previews and backdrop opacity.
+pillow
